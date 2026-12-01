@@ -27,3 +27,6 @@ app/src/payload-types.ts
 
 # Reference files
 reference
+
+# Local Supabase CLI / linked project artifacts
+supabase/
