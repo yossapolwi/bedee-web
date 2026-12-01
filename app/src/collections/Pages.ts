@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { BlocksField } from '../blocks'
 import { isEditorOrAdmin } from '../access/isEditorOrAdmin'
+import { readPublishedUnlessAuthenticated } from '../access/readPublishedUnlessAuthenticated'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -13,7 +14,12 @@ export const Pages: CollectionConfig = {
       return `/next/preview?path=${encodeURIComponent(path)}`
     },
   },
-  access: { read: () => true, create: isEditorOrAdmin, update: isEditorOrAdmin, delete: isEditorOrAdmin },
+  access: {
+    read: readPublishedUnlessAuthenticated,
+    create: isEditorOrAdmin,
+    update: isEditorOrAdmin,
+    delete: isEditorOrAdmin,
+  },
   versions: { drafts: true },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },

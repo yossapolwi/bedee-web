@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { isEditorOrAdmin } from '../access/isEditorOrAdmin'
+import { readPublishedUnlessAuthenticated } from '../access/readPublishedUnlessAuthenticated'
 
 // teleconsultation / telepharmacy / health-mall — mirrors the section pattern observed
 // on /teleconsultation in plans/01-site-dna.md: intro, why-choose-us, steps, benefits,
@@ -13,7 +14,12 @@ export const Services: CollectionConfig = {
     defaultColumns: ['title', 'slug', 'updatedAt'],
     preview: (doc) => `/next/preview?path=${encodeURIComponent(`/${doc.slug}`)}`,
   },
-  access: { read: () => true, create: isEditorOrAdmin, update: isEditorOrAdmin, delete: isEditorOrAdmin },
+  access: {
+    read: readPublishedUnlessAuthenticated,
+    create: isEditorOrAdmin,
+    update: isEditorOrAdmin,
+    delete: isEditorOrAdmin,
+  },
   versions: { drafts: true },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },
