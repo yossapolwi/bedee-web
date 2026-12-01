@@ -271,6 +271,16 @@ export default async function CorporatePage() {
               ))}
             </div>
           </div>
+          <p className="mt-10 text-center">
+            <a
+              href="https://api.bdms.tech/corporate-web/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-pill bg-primary px-6 py-3 text-[15px] font-medium text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)]"
+            >
+              เข้าใช้งาน Corporate Web
+            </a>
+          </p>
         </div>
       </section>
 
