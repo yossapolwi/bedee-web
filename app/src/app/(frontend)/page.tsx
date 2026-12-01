@@ -6,7 +6,9 @@ import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { extractHowToSchemas } from '@/lib/howToSchema'
+import { firstHeroSlideImageUrl } from '@/lib/heroCarousel'
 import { SITE_URL } from '@/lib/siteUrl'
+import { getImageProps } from 'next/image'
 
 // Always reads live from Payload/Postgres — never statically prerendered.
 export const dynamic = 'force-dynamic'
@@ -30,8 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { home } = await getHomeData()
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const layout = (home?.layout ?? []) as any[]
-  const hero = layout.find((b) => b.blockType === 'heroCarousel')
-  const heroImageUrl: string | undefined = hero?.slides?.[0]?.image?.url ?? hero?.backgroundImage?.url
+  const heroImageUrl = firstHeroSlideImageUrl(layout)
 
   return {
     title: TITLE,
@@ -79,8 +80,30 @@ export default async function HomePage() {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const howToSchemas = extractHowToSchemas((home?.layout ?? []) as any[])
 
+  const heroLcpSrc = firstHeroSlideImageUrl(home?.layout as Parameters<typeof firstHeroSlideImageUrl>[0])
+  const heroLcpPreload =
+    heroLcpSrc &&
+    getImageProps({
+      alt: 'BeDee hero',
+      src: heroLcpSrc,
+      width: 750,
+      height: 600,
+      sizes: '90vw',
+      priority: true,
+    })
+
   return (
     <>
+      {heroLcpPreload ? (
+        <link
+          rel="preload"
+          as="image"
+          href={heroLcpPreload.props.src}
+          imageSrcSet={heroLcpPreload.props.srcSet}
+          imageSizes={heroLcpPreload.props.sizes}
+          fetchPriority="high"
+        />
+      ) : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c') }}
@@ -105,13 +128,13 @@ export default async function HomePage() {
       <h1 className="sr-only">BeDee — แพลตฟอร์มดูแลสุขภาพครบวงจร</h1>
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       {home?.layout ? <RenderBlocks blocks={home.layout as any[]} heroHeadingLevel="h2" /> : (
-        <main className="p-16 text-center text-muted">
+        <div className="p-16 text-center text-muted">
           No <code>home</code> page document found yet — create one in{' '}
           <a className="underline" href="/admin/collections/pages">
             /admin/collections/pages
           </a>{' '}
           with slug &quot;home&quot; and add the section blocks.
-        </main>
+        </div>
       )}
       <SiteFooter />
     </>

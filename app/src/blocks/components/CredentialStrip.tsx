@@ -73,7 +73,7 @@ export function CredentialStrip({
           <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-ink">
             {renderInlineMarkdownLinks(
               body,
-              'font-medium text-secondary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)]',
+              'font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)]',
             )}
           </p>
         ) : null}
@@ -106,7 +106,7 @@ export function CredentialStrip({
                     href={link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-semibold text-secondary underline-offset-2 hover:underline"
+                    className="text-xs font-semibold text-primary underline-offset-2 hover:underline"
                   >
                     ดูใบรับรอง
                   </a>

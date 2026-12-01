@@ -46,11 +46,12 @@ export function CookieConsentBanner() {
         prefersReducedMotion ? '' : '[transition:transform_250ms_var(--ease-out)]'
       } ${visible ? 'translate-y-0' : 'translate-y-full'}`}
       aria-hidden={!visible}
+      inert={!visible ? true : undefined}
     >
       <div className="flex flex-col items-center gap-4 bg-white px-6 py-5 md:flex-row md:justify-between md:px-8">
         <p className="max-w-2xl text-center text-sm leading-relaxed text-ink md:text-left">
           เราใช้คุกกี้เพื่อพัฒนาประสิทธิภาพ และประสบการณ์ที่ดีในการใช้เว็บไซต์ของคุณ คุณสามารถศึกษารายละเอียดได้ที่{' '}
-          <Link href={PRIVACY_POLICY_URL} className="text-secondary underline-offset-2 hover:underline">
+          <Link href={PRIVACY_POLICY_URL} className="font-medium text-primary underline-offset-2 hover:underline">
             นโยบายความเป็นส่วนตัว
           </Link>{' '}
           และสามารถจัดการความเป็นส่วนตัวของคุณได้เองโดยคลิกที่ ตั้งค่า

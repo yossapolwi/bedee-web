@@ -26,7 +26,7 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
     <html lang="th" className={notoSansThai.variable}>
       <body>
         <GoogleTagManager />
-        {children}
+        <main id="main-content">{children}</main>
       </body>
     </html>
   )

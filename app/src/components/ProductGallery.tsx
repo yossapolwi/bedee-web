@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { CarouselDot } from '@/components/CarouselDot'
 import { useEffect, useState } from 'react'
 
 type GalleryImage = { url?: string | null; alt?: string | null }
@@ -70,15 +71,13 @@ export function ProductGallery({ images, title }: { images: GalleryImage[]; titl
         )}
       </div>
       {images.length > 1 && (
-        <div className="mt-4 flex justify-center gap-2">
+        <div className="mt-4 flex justify-center gap-1">
           {images.map((_, i) => (
-            <button
+            <CarouselDot
               key={i}
               aria-label={`ไปที่รูปที่ ${i + 1}`}
+              active={i === index}
               onClick={() => goTo(i)}
-              className={`h-2 w-2 rounded-full transition-opacity focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)] ${
-                i === index ? 'bg-primary' : 'bg-panel-2'
-              }`}
             />
           ))}
         </div>

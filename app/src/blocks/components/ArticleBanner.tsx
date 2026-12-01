@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { CarouselDot } from '@/components/CarouselDot'
 import { useEffect, useState } from 'react'
 import { ArticleImage } from './ArticleImage'
 
@@ -65,15 +66,15 @@ export function ArticleBanner({ posts }: { posts: BannerPost[] }) {
       </Link>
       {posts.length > 1 && (
         <div className="absolute inset-x-0 bottom-3 flex justify-center">
-          <div className="flex gap-2 rounded-pill bg-[rgba(0,36,88,0.4)] px-3 py-1.5">
+          <div className="flex gap-0.5 rounded-pill bg-[rgba(0,36,88,0.4)] px-2 py-1">
             {posts.map((p, i) => (
-              <button
+              <CarouselDot
                 key={p.id}
                 aria-label={`ไปที่สไลด์ ${i + 1}`}
+                active={i === index}
                 onClick={() => setIndex(i)}
-                className={`h-2 w-2 rounded-full transition-opacity focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)] ${
-                  i === index ? 'bg-white' : 'bg-white/50'
-                }`}
+                activeClass="bg-white"
+                inactiveClass="bg-white/50"
               />
             ))}
           </div>

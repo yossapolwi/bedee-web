@@ -111,6 +111,7 @@ export function HeroCarousel({
             alt={slide.image.alt || slide.headline}
             fill
             priority
+            fetchPriority="high"
             sizes="58vw"
             className="object-cover object-[68%_30%]"
           />
@@ -205,6 +206,7 @@ export function HeroCarousel({
                 alt={slide.image.alt || slide.headline}
                 fill
                 priority
+                fetchPriority="high"
                 sizes="90vw"
                 className="object-cover object-[68%_30%]"
               />

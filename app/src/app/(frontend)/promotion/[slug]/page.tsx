@@ -113,7 +113,7 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
-      <main className="mx-auto max-w-5xl px-6 py-12">
+      <div className="mx-auto max-w-5xl px-6 py-12">
         <h1 className="text-4xl font-semibold leading-tight text-primary">{promo.title}</h1>
         {validity ? <p className="mt-3 text-sm text-muted">{validity}</p> : null}
         {banner?.url ? (
@@ -146,7 +146,7 @@ export default async function PromotionDetailPage({ params }: { params: Promise<
             </a>
           </p>
         ) : null}
-      </main>
+      </div>
       <SiteFooter />
     </>
   )

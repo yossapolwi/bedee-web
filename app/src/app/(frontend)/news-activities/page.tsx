@@ -80,7 +80,7 @@ export default async function NewsActivitiesListPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mx-auto max-w-6xl px-6 py-16">
         <h1 className="text-[28px] font-semibold text-primary">ข่าวสารและกิจกรรม</h1>
 
         <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -133,7 +133,7 @@ export default async function NewsActivitiesListPage({
             )}
           </nav>
         )}
-      </main>
+      </div>
       <SiteFooter />
     </>
   )

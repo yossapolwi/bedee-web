@@ -102,7 +102,7 @@ export default async function ContactUsPage() {
         <h1 className="relative mx-auto w-full max-w-6xl px-6 text-4xl font-semibold text-white">ติดต่อเรา</h1>
       </section>
 
-      <main className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="grid gap-16 md:grid-cols-2">
           <div>
             <h2 className="text-2xl font-semibold text-primary">ส่งข้อความติดต่อ</h2>
@@ -146,7 +146,7 @@ export default async function ContactUsPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
       <SiteFooter />
     </>
   )
