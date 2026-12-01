@@ -1,5 +1,6 @@
 import React from 'react'
 import { Noto_Sans_Thai } from 'next/font/google'
+import { GoogleTagManager } from '@/components/GoogleTagManager'
 import { SITE_URL } from '@/lib/siteUrl'
 import './globals.css'
 
@@ -23,7 +24,10 @@ export const metadata = {
 export default function FrontendLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="th" className={notoSansThai.variable}>
-      <body>{children}</body>
+      <body>
+        <GoogleTagManager />
+        {children}
+      </body>
     </html>
   )
 }

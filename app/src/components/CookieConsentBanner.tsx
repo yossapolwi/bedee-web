@@ -2,8 +2,11 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-
-const CONSENT_KEY = 'bedee-cookie-consent'
+import {
+  COOKIE_CONSENT_KEY,
+  dispatchCookieConsent,
+  type CookieConsentValue,
+} from '@/lib/cookieConsent'
 const PRIVACY_POLICY_URL = '/privacy-policy-th'
 
 function usePrefersReducedMotion() {
@@ -28,11 +31,12 @@ export function CookieConsentBanner() {
   const prefersReducedMotion = usePrefersReducedMotion()
 
   useEffect(() => {
-    setVisible(localStorage.getItem(CONSENT_KEY) === null)
+    setVisible(localStorage.getItem(COOKIE_CONSENT_KEY) === null)
   }, [])
 
-  const choose = (value: 'accepted' | 'rejected') => {
-    localStorage.setItem(CONSENT_KEY, value)
+  const choose = (value: CookieConsentValue) => {
+    localStorage.setItem(COOKIE_CONSENT_KEY, value)
+    dispatchCookieConsent(value)
     setVisible(false)
   }
 
