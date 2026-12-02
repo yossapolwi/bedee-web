@@ -25,7 +25,7 @@ export function ServiceDetail({ service }: { service: Service }) {
   )
 
   return (
-    <main>
+    <div>
       <section className="bg-panel-2 py-16">
         <div className="mx-auto max-w-5xl px-6">
           <h1 className="text-4xl font-semibold text-primary">{service.title}</h1>
@@ -184,6 +184,6 @@ export function ServiceDetail({ service }: { service: Service }) {
           </div>
         </section>
       ) : null}
-    </main>
+    </div>
   )
 }

@@ -52,6 +52,7 @@ export function AppStickyBanner() {
         prefersReducedMotion ? '' : '[transition:transform_250ms_var(--ease-out)]'
       } ${visible ? 'translate-y-0' : '-translate-y-full'}`}
       aria-hidden={!visible}
+      inert={!visible ? true : undefined}
     >
       <div className="flex min-w-0 items-center gap-2 md:gap-3">
         <Image src="/app-badges/bedee-app.webp" alt="BeDee" width={36} height={36} className="h-9 w-9 shrink-0 rounded-full" />

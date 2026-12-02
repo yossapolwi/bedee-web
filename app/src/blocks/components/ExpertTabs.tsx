@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import { CarouselDot } from '@/components/CarouselDot'
 
 type Role = 'doctor' | 'specialist' | 'pharmacist'
 
@@ -111,7 +112,7 @@ export function ExpertTabs({
             <button
               key={r}
               onClick={() => setRole(r)}
-              className={`focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)] ${role === r ? 'font-semibold text-secondary' : 'text-ink'}`}
+              className={`focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)] ${role === r ? 'font-semibold text-primary' : 'text-ink'}`}
             >
               {TAB_LABEL[r]}
             </button>
@@ -178,15 +179,13 @@ export function ExpertTabs({
         </div>
         )}
         {visible.length > 0 && pageCount > 1 && (
-          <div className="mt-6 flex justify-center gap-2">
+          <div className="mt-6 flex justify-center gap-1">
             {Array.from({ length: pageCount }).map((_, i) => (
-              <button
+              <CarouselDot
                 key={i}
                 aria-label={`ไปที่หน้า ${i + 1}`}
+                active={i === page}
                 onClick={() => goTo(i)}
-                className={`h-2 w-2 rounded-full transition-opacity focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)] ${
-                  i === page ? 'bg-primary' : 'bg-panel-2'
-                }`}
               />
             ))}
           </div>

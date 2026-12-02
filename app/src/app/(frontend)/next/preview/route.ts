@@ -2,6 +2,7 @@ import { draftMode } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { isSafeAppRelativePath } from '@/lib/safeAppRelativePath'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,7 +16,7 @@ export async function GET(req: Request) {
 
   const url = new URL(req.url)
   const path = url.searchParams.get('path')
-  if (!path || !path.startsWith('/')) return new Response('Invalid path', { status: 400 })
+  if (!path || !isSafeAppRelativePath(path)) return new Response('Invalid path', { status: 400 })
 
   const draft = await draftMode()
   draft.enable()

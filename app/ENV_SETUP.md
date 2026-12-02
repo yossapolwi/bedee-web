@@ -16,6 +16,11 @@ DATABASE_URI=postgresql://postgres.ohnrtwjchdlhxmawzzfr:[YOUR-DB-PASSWORD]@aws-0
 # Generate with: openssl rand -hex 32 — never reuse across environments
 PAYLOAD_SECRET=
 
+# One-time bootstrap for the first admin when the users table is empty.
+# Generate with: openssl rand -hex 32
+# Send as header x-bootstrap-secret on POST /api/users, then remove or rotate after bootstrap.
+USER_BOOTSTRAP_SECRET=
+
 # Vercel Blob storage token (Vercel dashboard > Storage > create Blob store)
 BLOB_READ_WRITE_TOKEN=
 

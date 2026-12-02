@@ -107,7 +107,7 @@ export default async function ArticleListPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mx-auto max-w-6xl px-6 py-16">
         <h1 className="text-[28px] font-semibold text-primary">บทความสุขภาพ</h1>
 
         {/* Banner — auto-rotating carousel of the latest articles */}
@@ -179,7 +179,7 @@ export default async function ArticleListPage({
             )}
           </nav>
         )}
-      </main>
+      </div>
       <SiteFooter />
     </>
   )

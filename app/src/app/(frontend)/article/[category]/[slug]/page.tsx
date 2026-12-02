@@ -138,7 +138,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
-      <main className="mx-auto max-w-5xl px-6 py-12">
+      <div className="mx-auto max-w-5xl px-6 py-12">
         <h1 className="text-4xl font-semibold leading-tight text-[#081F7C]">{post.title}</h1>
         {post.excerpt ? <p className="mt-4 text-lg text-[#666]">{post.excerpt}</p> : null}
         {/* AI SEO: recency signal — AI systems weight freshness heavily */}
@@ -182,7 +182,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
             </ol>
           </section>
         ) : null}
-      </main>
+      </div>
       <FAQ heading={post.faqs?.length ? 'คำถามที่พบบ่อย' : undefined} items={post.faqs ?? []} />
       {relatedPosts.length ? (
         <ArticleGrid heading="บทความที่เกี่ยวข้อง" posts={relatedPosts as any} />

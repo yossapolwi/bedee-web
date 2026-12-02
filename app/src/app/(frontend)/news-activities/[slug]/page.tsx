@@ -105,7 +105,7 @@ export default async function NewsActivityPage({ params }: { params: Promise<Par
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
-      <main className="mx-auto max-w-5xl px-6 py-12">
+      <div className="mx-auto max-w-5xl px-6 py-12">
         <h1 className="text-4xl font-semibold leading-tight text-primary">{item.title}</h1>
         {item.excerpt ? <p className="mt-4 text-lg text-muted">{item.excerpt}</p> : null}
         {item.publishedAt ? (
@@ -123,7 +123,7 @@ export default async function NewsActivityPage({ params }: { params: Promise<Par
             data={item.content}
           />
         ) : null}
-      </main>
+      </div>
       <SiteFooter />
     </>
   )
