@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "dev:docker": "bash -c 'set -a && source .env.docker.local && set +a && exec ./node_modules/.bin/next dev'",
+    "migrate:docker": "cross-env NODE_OPTIONS=--disable-warning=DEP0205 node --env-file=.env.docker.local ./node_modules/payload/bin.js migrate",
     "build": "npm run generate:types && next build",
     "start": "next start",
     "payload": "payload",

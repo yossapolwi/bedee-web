@@ -5,6 +5,14 @@ LTS). The repo declares `engines.node` `26.x` for tooling consistency. On **Verc
 (`gitcwits-projects/bedee-web`), set Project Settings → Node.js Version to **26.x**
 so preview and production match local.
 
+### Optional: Docker Postgres + rate-limit verification
+
+For an **isolated local database** and nginx fixtures to reproduce `rateLimitCreate`
+behavior, see [`docker/README.md`](docker/README.md). Copy
+`docker/env.docker.local.example` to **`.env.docker.local`**, then use
+`npm run migrate:docker` and `npm run dev:docker` so shared **`.env`** (Supabase) is
+left unchanged.
+
 Create a local `.env` file (never commit it) with:
 
 ```

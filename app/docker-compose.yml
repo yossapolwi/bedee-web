@@ -1,0 +1,91 @@
+# Local-only stack (not used on Vercel).
+# Recommended: postgres (+ proxy) + `npm run dev:docker` on the host.
+# Optional: `--profile stack` runs Next in Docker too (`--profile full` adds nginx → app).
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bedee
+      POSTGRES_PASSWORD: bedee_local_dev
+      POSTGRES_DB: bedee
+    ports:
+      - '5433:5432'
+    volumes:
+      - bedee_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U bedee -d bedee']
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    env_file:
+      - path: .env.docker.local
+        required: true
+    environment:
+      DATABASE_URI: postgresql://bedee:bedee_local_dev@postgres:5432/bedee
+      WATCHPACK_POLLING: 'true'
+    ports:
+      - '3000:3000'
+    volumes:
+      - .:/app
+      - app_node_modules:/app/node_modules
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - stack
+      - full
+
+  # Proxies to Next on the host (`npm run dev:docker`).
+  nginx-edge:
+    image: nginx:1.27-alpine
+    ports:
+      - '8080:80'
+    volumes:
+      - ./docker/nginx/edge.conf:/etc/nginx/conf.d/default.conf:ro
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    profiles:
+      - proxy
+
+  nginx-naive:
+    image: nginx:1.27-alpine
+    ports:
+      - '8081:80'
+    volumes:
+      - ./docker/nginx/naive.conf:/etc/nginx/conf.d/default.conf:ro
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    profiles:
+      - proxy
+
+  # Same ports as proxy, but upstream is the `app` service (use with --profile full).
+  nginx-edge-stack:
+    image: nginx:1.27-alpine
+    ports:
+      - '8080:80'
+    volumes:
+      - ./docker/nginx/edge-stack.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    profiles:
+      - full
+
+  nginx-naive-stack:
+    image: nginx:1.27-alpine
+    ports:
+      - '8081:80'
+    volumes:
+      - ./docker/nginx/naive-stack.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    profiles:
+      - full
+
+volumes:
+  bedee_postgres_data:
+  app_node_modules:
