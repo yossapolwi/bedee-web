@@ -11,9 +11,7 @@ const run = (command, args) => {
   }
 }
 
-// Committed payload-types.ts is the source of truth on Vercel (no DB/types drift per deploy).
-if (!process.env.VERCEL) {
-  run('npm', ['run', 'generate:types'])
-}
+// payload-types.ts is gitignored; Vercel clones do not include it, so types must be generated before `next build` typechecking.
+run('npm', ['run', 'generate:types'])
 
 run('next', ['build'])
