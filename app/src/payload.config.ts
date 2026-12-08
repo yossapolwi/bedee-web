@@ -34,6 +34,15 @@ const vercelBlobEnabled = /^vercel_blob_rw_[a-z\d]+_[a-z\d]+$/i.test(blobReadWri
 export default buildConfig({
   sharp,
   admin: {
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+    components: {
+      graphics: {
+        Icon: '/components/admin/BedeeAdminIcon',
+        Logo: '/components/admin/BedeeAdminLogo',
+      },
+    },
     user: Users.slug,
     meta: {
       titleSuffix: ' - BeDee Admin',
