@@ -5,16 +5,18 @@ import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
 
+const publicRead = { overrideAccess: false } as const
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayload({ config })
 
   const [pages, services, posts, products, newsAndActivities, promotions] = await Promise.all([
-    payload.find({ collection: 'pages', limit: 200, depth: 0 }),
-    payload.find({ collection: 'services', limit: 200, depth: 0 }),
-    payload.find({ collection: 'posts', limit: 1000, depth: 1, sort: '-publishedAt' }),
-    payload.find({ collection: 'products', limit: 200, depth: 0 }),
-    payload.find({ collection: 'news-and-activities', limit: 200, depth: 0 }),
-    payload.find({ collection: 'promotions', limit: 200, depth: 0 }),
+    payload.find({ collection: 'pages', limit: 200, depth: 0, ...publicRead }),
+    payload.find({ collection: 'services', limit: 200, depth: 0, ...publicRead }),
+    payload.find({ collection: 'posts', limit: 1000, depth: 1, sort: '-publishedAt', ...publicRead }),
+    payload.find({ collection: 'products', limit: 200, depth: 0, ...publicRead }),
+    payload.find({ collection: 'news-and-activities', limit: 200, depth: 0, ...publicRead }),
+    payload.find({ collection: 'promotions', limit: 200, depth: 0, ...publicRead }),
   ])
 
   // "home" is served at the site root (already listed below) — the same

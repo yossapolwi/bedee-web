@@ -1,9 +1,22 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 
 import { legalPageRedirects } from './legalPageRedirects.mjs'
+import { baselineSecurityHeaders, frontendSecurityHeaders } from './securityHeaders.mjs'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: baselineSecurityHeaders,
+      },
+      {
+        source: '/((?!admin|api).*)',
+        headers: frontendSecurityHeaders,
+      },
+    ]
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'www.bedee.com' },
