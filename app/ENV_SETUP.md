@@ -116,6 +116,11 @@ npm run build
 Commit `src/migrations/*` and `src/payload-types.ts` with the code that depends on
 the new schema.
 
+After upgrading to **Payload 3.94** with `@payloadcms/storage-vercel-blob`, run the
+`20261208_162422_media_vercel_blob_object_key` migration on the shared database before
+preview/production will serve pages that load `media` relations. Symptom: runtime
+`column media._objectkey does not exist` on `GET /`.
+
 Recommended order for a **new block type** (e.g. `introCta`):
 
 1. Merge code + migration files.

@@ -46,6 +46,7 @@ import * as migration_20261110_222100_expert_tabs_background_variant from './202
 import * as migration_20261110_223000_expert_tabs_light_blue_variant from './20261110_223000_expert_tabs_light_blue_variant';
 import * as migration_20261110_223500_feature_steps_tinted_variant from './20261110_223500_feature_steps_tinted_variant';
 import * as migration_20261110_224200_trust_checklist_light_blue_bg from './20261110_224200_trust_checklist_light_blue_bg';
+import * as migration_20261208_162422_media_vercel_blob_object_key from './20261208_162422_media_vercel_blob_object_key';
 
 export const migrations = [
   {
@@ -287,5 +288,10 @@ export const migrations = [
     up: migration_20261110_224200_trust_checklist_light_blue_bg.up,
     down: migration_20261110_224200_trust_checklist_light_blue_bg.down,
     name: '20261110_224200_trust_checklist_light_blue_bg',
+  },
+  {
+    up: migration_20261208_162422_media_vercel_blob_object_key.up,
+    down: migration_20261208_162422_media_vercel_blob_object_key.down,
+    name: '20261208_162422_media_vercel_blob_object_key'
   },
 ];
