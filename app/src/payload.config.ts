@@ -28,6 +28,9 @@ import { MAX_MEDIA_FILE_BYTES } from './lib/mediaUploadPolicy'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const blobReadWriteToken = process.env.BLOB_READ_WRITE_TOKEN ?? ''
+const vercelBlobEnabled = /^vercel_blob_rw_[a-z\d]+_[a-z\d]+$/i.test(blobReadWriteToken)
+
 export default buildConfig({
   sharp,
   admin: {
@@ -118,7 +121,8 @@ export default buildConfig({
   plugins: [
     vercelBlobStorage({
       collections: { media: true },
-      token: process.env.BLOB_READ_WRITE_TOKEN || '',
+      token: blobReadWriteToken,
+      enabled: vercelBlobEnabled,
     }),
   ],
 })
