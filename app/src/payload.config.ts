@@ -23,6 +23,7 @@ import { CorporateInquiries } from './collections/CorporateInquiries'
 import { Header } from './globals/Header'
 import { Footer } from './globals/Footer'
 import { SiteSettings } from './globals/SiteSettings'
+import { MAX_MEDIA_FILE_BYTES } from './lib/mediaUploadPolicy'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -97,6 +98,12 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  upload: {
+    limits: {
+      fileSize: MAX_MEDIA_FILE_BYTES,
+    },
+    requestSizeLimit: MAX_MEDIA_FILE_BYTES + 1024 * 1024,
   },
   db: postgresAdapter({
     pool: {
