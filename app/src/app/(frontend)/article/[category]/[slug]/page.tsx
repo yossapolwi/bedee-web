@@ -11,6 +11,7 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { FAQ } from '@/blocks/components/FAQ'
 import { ArticleGrid } from '@/blocks/components/ArticleGrid'
+import { sanitizeSlugQueryValue } from '@/lib/queryInput'
 import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
@@ -24,7 +25,11 @@ const isSafeUrl = (url: string | null | undefined): url is string => !!url && /^
 // cache() dedupes this against the identical lookup generateMetadata makes
 // for the same request — Payload's `find` isn't fetch-based, so Next's
 // built-in fetch memoization doesn't cover it on its own.
-const getPost = cache(async (category: string, slug: string) => {
+const getPost = cache(async (rawCategory: string, rawSlug: string) => {
+  const category = sanitizeSlugQueryValue(rawCategory)
+  const slug = sanitizeSlugQueryValue(rawSlug)
+  if (!category || !slug) return null
+
   const { isEnabled: draft } = await draftMode()
   const payload = await getPayload({ config })
   const result = await payload.find({

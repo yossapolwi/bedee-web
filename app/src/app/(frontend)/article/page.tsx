@@ -7,6 +7,7 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ArticleImage } from '@/blocks/components/ArticleImage'
 import { ArticleBanner } from '@/blocks/components/ArticleBanner'
+import { parseListPageParam, sanitizeSlugQueryValue } from '@/lib/queryInput'
 import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
@@ -34,7 +35,7 @@ export async function generateMetadata({
   searchParams: Promise<SearchParams>
 }): Promise<Metadata> {
   const { category: activeSlug, page: pageParam } = await searchParams
-  const page = Math.max(1, Number(pageParam) || 1)
+  const page = parseListPageParam(pageParam)
   const categories = await getCategories()
   const activeCategory = activeSlug ? categories.docs.find((c) => c.slug === activeSlug) : undefined
 
@@ -63,7 +64,8 @@ export default async function ArticleListPage({
   searchParams: Promise<SearchParams>
 }) {
   const { category: activeSlug, page: pageParam } = await searchParams
-  const page = Math.max(1, Number(pageParam) || 1)
+  const page = parseListPageParam(pageParam)
+  const categoryForQuery = activeSlug ? sanitizeSlugQueryValue(activeSlug) : null
   const payload = await getPayload({ config })
 
   // Filtering posts by `category.slug` directly (a dot-path relationship
@@ -83,7 +85,7 @@ export default async function ArticleListPage({
       depth: 1,
       limit: 24,
       page,
-      where: activeSlug ? { 'category.slug': { equals: activeSlug } } : undefined,
+      where: categoryForQuery ? { 'category.slug': { equals: categoryForQuery } } : undefined,
     }),
   ])
   const activeCategory = activeSlug ? categories.docs.find((c: any) => c.slug === activeSlug) : undefined

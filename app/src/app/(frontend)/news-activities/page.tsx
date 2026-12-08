@@ -6,6 +6,7 @@ import config from '@payload-config'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ArticleImage } from '@/blocks/components/ArticleImage'
+import { parseListPageParam } from '@/lib/queryInput'
 import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
@@ -29,7 +30,7 @@ export async function generateMetadata({
   searchParams: Promise<{ page?: string }>
 }): Promise<Metadata> {
   const { page: pageParam } = await searchParams
-  const page = Math.max(1, Number(pageParam) || 1)
+  const page = parseListPageParam(pageParam)
   const result = await getPageResult(page)
 
   const title =
@@ -56,7 +57,7 @@ export default async function NewsActivitiesListPage({
   searchParams: Promise<{ page?: string }>
 }) {
   const { page: pageParam } = await searchParams
-  const page = Math.max(1, Number(pageParam) || 1)
+  const page = parseListPageParam(pageParam)
   const result = await getPageResult(page)
 
   const pageHref = (targetPage: number) => (targetPage > 1 ? `/news-activities?page=${targetPage}` : '/news-activities')

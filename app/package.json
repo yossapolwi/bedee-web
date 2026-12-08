@@ -8,6 +8,7 @@
     "dev:docker": "bash -c 'set -a && source .env.docker.local && set +a && exec ./node_modules/.bin/next dev'",
     "migrate:docker": "cross-env NODE_OPTIONS=--disable-warning=DEP0205 node --env-file=.env.docker.local ./node_modules/payload/bin.js migrate",
     "build": "npm run generate:types && next build",
+    "test": "node --import tsx --test 'src/**/*.test.ts'",
     "start": "next start",
     "payload": "payload",
     "generate:types": "cross-env NODE_OPTIONS=--disable-warning=DEP0205 payload generate:types",

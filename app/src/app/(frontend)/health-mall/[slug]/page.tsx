@@ -8,12 +8,16 @@ import { ProductDetail } from '@/components/ProductDetail'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { buildProductBreadcrumbSchema, buildProductFaqSchema, buildProductPageSchema } from '@/lib/productPageSchema'
+import { sanitizeSlugQueryValue } from '@/lib/queryInput'
 
 export const dynamic = 'force-dynamic'
 
 type Params = { slug: string }
 
-const getProduct = cache(async (slug: string) => {
+const getProduct = cache(async (rawSlug: string) => {
+  const slug = sanitizeSlugQueryValue(rawSlug)
+  if (!slug) return null
+
   const payload = await getPayload({ config })
   const result = await payload.find({
     collection: 'products',

@@ -89,13 +89,19 @@ From `app/`, use the smallest relevant checks:
 npm run build
 ```
 
+For query-input / SQL-surface checks:
+
+```bash
+npm test
+```
+
 When Payload schemas or configuration change, also run:
 
 ```bash
 npm run generate:types
 ```
 
-There are currently no repository scripts for linting or automated tests. Do not claim those checks passed unless such scripts are added and run.
+There is no lint script yet. Do not claim lint passed unless such a script is added and run.
 
 ## Code review rules
 
