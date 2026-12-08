@@ -9,6 +9,7 @@ import config from '@payload-config'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { sanitizeSlugQueryValue } from '@/lib/queryInput'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,11 +19,14 @@ type Params = { slug: string }
 // arrives as the raw percent-encoded string, but the `slug` field stores the
 // decoded Thai text (see backfill-news-and-activities.ts's slugFromUrl).
 const getItem = cache(async (rawSlug: string) => {
+  const slug = sanitizeSlugQueryValue(rawSlug)
+  if (!slug) return null
+
   const { isEnabled: draft } = await draftMode()
   const payload = await getPayload({ config })
   const result = await payload.find({
     collection: 'news-and-activities',
-    where: { slug: { equals: decodeURIComponent(rawSlug) } },
+    where: { slug: { equals: slug } },
     depth: 1,
     limit: 1,
     draft,

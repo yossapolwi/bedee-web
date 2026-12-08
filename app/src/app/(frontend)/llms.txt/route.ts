@@ -5,6 +5,8 @@ import config from '@payload-config'
 
 export const dynamic = 'force-dynamic'
 
+const publicRead = { overrideAccess: false } as const
+
 // AI SEO: hand-authored llms.txt — overview + differentiators + key links,
 // not just a sitemap dump (that's what Rank Math's auto-generated version on
 // the live WordPress site does today; see ai-seo skill audit findings).
@@ -16,10 +18,20 @@ export async function GET() {
   // collection (that one's unused/empty) — query by their known slugs so
   // this section reflects the actual live routes, titles pulled from the CMS.
   const [settings, servicePages, posts, news] = await Promise.all([
-    payload.findGlobal({ slug: 'site-settings' }),
-    payload.find({ collection: 'pages', where: { slug: { in: [...SERVICE_LANDING_SLUGS] } }, limit: 20 }),
-    payload.find({ collection: 'posts', limit: 10, sort: '-publishedAt', depth: 1 }),
-    payload.find({ collection: 'news-and-activities', limit: 10, sort: '-publishedAt' }),
+    payload.findGlobal({ slug: 'site-settings', ...publicRead }),
+    payload.find({
+      collection: 'pages',
+      where: { slug: { in: [...SERVICE_LANDING_SLUGS] } },
+      limit: 20,
+      ...publicRead,
+    }),
+    payload.find({ collection: 'posts', limit: 10, sort: '-publishedAt', depth: 1, ...publicRead }),
+    payload.find({
+      collection: 'news-and-activities',
+      limit: 10,
+      sort: '-publishedAt',
+      ...publicRead,
+    }),
   ])
 
   const lines: string[] = []

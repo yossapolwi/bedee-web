@@ -23,9 +23,13 @@ import { CorporateInquiries } from './collections/CorporateInquiries'
 import { Header } from './globals/Header'
 import { Footer } from './globals/Footer'
 import { SiteSettings } from './globals/SiteSettings'
+import { MAX_MEDIA_FILE_BYTES } from './lib/mediaUploadPolicy'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+const blobReadWriteToken = process.env.BLOB_READ_WRITE_TOKEN ?? ''
+const vercelBlobEnabled = /^vercel_blob_rw_[a-z\d]+_[a-z\d]+$/i.test(blobReadWriteToken)
 
 export default buildConfig({
   sharp,
@@ -98,6 +102,12 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
+  upload: {
+    limits: {
+      fileSize: MAX_MEDIA_FILE_BYTES,
+    },
+    requestSizeLimit: MAX_MEDIA_FILE_BYTES + 1024 * 1024,
+  },
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URI || '',
@@ -111,7 +121,8 @@ export default buildConfig({
   plugins: [
     vercelBlobStorage({
       collections: { media: true },
-      token: process.env.BLOB_READ_WRITE_TOKEN || '',
+      token: blobReadWriteToken,
+      enabled: vercelBlobEnabled,
     }),
   ],
 })

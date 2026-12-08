@@ -10,6 +10,7 @@ import config from '@payload-config'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
+import { sanitizeSlugQueryValue } from '@/lib/queryInput'
 import { promotionLinkOpensInNewTab } from '@/lib/promotionUrl'
 
 export const dynamic = 'force-dynamic'
@@ -17,11 +18,14 @@ export const dynamic = 'force-dynamic'
 type Params = { slug: string }
 
 const getPromotion = cache(async (rawSlug: string) => {
+  const slug = sanitizeSlugQueryValue(rawSlug)
+  if (!slug) return null
+
   const { isEnabled: draft } = await draftMode()
   const payload = await getPayload({ config })
   const result = await payload.find({
     collection: 'promotions',
-    where: { slug: { equals: decodeURIComponent(rawSlug) } },
+    where: { slug: { equals: slug } },
     depth: 1,
     limit: 1,
     draft,

@@ -1,9 +1,17 @@
 # Required environment variables
 
-Use **Node.js 26.x** locally (`nvm use` in `app/` reads `.nvmrc`). The repo declares
-`engines.node` `26.x` for tooling consistency. **Vercel** (`gitcwits-projects/bedee-web`)
-may still run **24.x** until the project dashboard / CLI exposes 26.x — check Project
-Settings → Node.js Version before deploying with 26-only APIs.
+Use **Node.js 26.x** locally (`nvm use` in `app/` reads `.nvmrc`, currently **26.14.0**
+LTS). The repo declares `engines.node` `26.x` for tooling consistency. On **Vercel**
+(`gitcwits-projects/bedee-web`), set Project Settings → Node.js Version to **26.x**
+so preview and production match local.
+
+### Optional: Docker Postgres + rate-limit verification
+
+For an **isolated local database** and nginx fixtures to reproduce `rateLimitCreate`
+behavior, see [`docker/README.md`](docker/README.md). Copy
+`docker/env.docker.local.example` to **`.env.docker.local`**, then use
+`npm run migrate:docker` and `npm run dev:docker` so shared **`.env`** (Supabase) is
+left unchanged.
 
 Create a local `.env` file (never commit it) with:
 
@@ -107,6 +115,11 @@ npm run build
 
 Commit `src/migrations/*` and `src/payload-types.ts` with the code that depends on
 the new schema.
+
+After upgrading to **Payload 3.94** with `@payloadcms/storage-vercel-blob`, run the
+`20261208_162422_media_vercel_blob_object_key` migration on the shared database before
+preview/production will serve pages that load `media` relations. Symptom: runtime
+`column media._objectkey does not exist` on `GET /`.
 
 Recommended order for a **new block type** (e.g. `introCta`):
 

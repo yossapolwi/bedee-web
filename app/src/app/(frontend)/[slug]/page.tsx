@@ -18,13 +18,17 @@ import {
   enrichWebPageForServiceLanding,
   isServiceLandingSlug,
 } from '@/lib/serviceLandingSchema'
+import { sanitizeSlugQueryValue } from '@/lib/queryInput'
 import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
 
 type Params = { slug: string }
 
-const getContent = cache(async (slug: string) => {
+const getContent = cache(async (rawSlug: string) => {
+  const slug = sanitizeSlugQueryValue(rawSlug)
+  if (!slug) return null
+
   const { isEnabled: draft } = await draftMode()
   const payload = await getPayload({ config })
   const pageResult = await payload.find({
