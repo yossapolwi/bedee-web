@@ -125,7 +125,9 @@ export default async function HomePage() {
       in the CMS silently changed the page's H1). sr-only since the
       carousel's own headline is the visible design; this exists for
       SEO/a11y only. */}
-      <h1 className="sr-only">BeDee — แพลตฟอร์มดูแลสุขภาพครบวงจร</h1>
+      <h1 className="sr-only">
+        แพลตฟอร์มขายยาออนไลน์ พร้อมให้คำแนะนำโดยเภสัชกรผู้เชี่ยวชาญ — BeDee by BDMS
+      </h1>
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       {home?.layout ? <RenderBlocks blocks={home.layout as any[]} heroHeadingLevel="h2" /> : (
         <div className="p-16 text-center text-muted">

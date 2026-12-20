@@ -19,6 +19,9 @@ import {
   isServiceLandingSlug,
 } from '@/lib/serviceLandingSchema'
 import { sanitizeSlugQueryValue } from '@/lib/queryInput'
+import { isServiceLandingCtaSlug } from '@/lib/conversionLinks'
+import { resolveMarketingPageSeo } from '@/lib/pageSeo'
+import { ServiceLandingCtaStrip } from '@/components/ServiceLandingCtaStrip'
 import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
@@ -67,11 +70,13 @@ export async function generateMetadata({
   const content = await getContent(slug)
   if (!content) return {}
 
-  // Services has no `seo` group today (a separate, pre-existing gap) —
-  // only Pages docs get a real meta description until that's added.
   const seo = content.type === 'page' ? content.doc.seo : undefined
-  const title = seo?.metaTitle || content.doc.title
-  const description = seo?.metaDescription || undefined
+  const { title, description } = resolveMarketingPageSeo({
+    slug,
+    pageTitle: content.doc.title,
+    cmsMetaTitle: seo?.metaTitle,
+    cmsMetaDescription: seo?.metaDescription,
+  })
   const path = `/${slug}`
   const imageUrl = getImageUrl(content)
 
@@ -180,6 +185,7 @@ export default async function ContentPage({ params }: { params: Promise<Params> 
         />
       ))}
       <SiteHeader />
+      {isServiceLandingCtaSlug(slug) ? <ServiceLandingCtaStrip slug={slug} /> : null}
       {content.type === 'page' ? (
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         <RenderBlocks blocks={(content.doc.layout ?? []) as any[]} />

@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
+import { ArticleConversionAside } from '@/components/ArticleConversionAside'
 import { BreadcrumbNav } from '@/components/BreadcrumbNav'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
@@ -14,6 +15,11 @@ import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { FAQ } from '@/blocks/components/FAQ'
 import { ArticleGrid } from '@/blocks/components/ArticleGrid'
 import { sanitizeSlugQueryValue } from '@/lib/queryInput'
+import {
+  articleAuthorForDisplay,
+  articleAuthorJsonLd,
+  resolveArticleSeo,
+} from '@/lib/pageSeo'
 import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
@@ -46,6 +52,12 @@ const getPost = cache(async (rawCategory: string, rawSlug: string) => {
   return result.docs[0] ?? null
 })
 
+const getFooterSocialLinks = cache(async () => {
+  const payload = await getPayload({ config })
+  const footer = await payload.findGlobal({ slug: 'footer', depth: 0 })
+  return footer?.socialLinks ?? []
+})
+
 export async function generateMetadata({
   params,
 }: {
@@ -55,8 +67,7 @@ export async function generateMetadata({
   const post = await getPost(category, slug)
   if (!post) return {}
 
-  const title = post.seo?.metaTitle || post.title
-  const description = post.seo?.metaDescription || post.excerpt || undefined
+  const { title, description } = resolveArticleSeo(post)
   const image = typeof post.featuredImage === 'object' ? post.featuredImage : null
   const path = `/article/${category}/${slug}`
 
@@ -95,6 +106,9 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
   const relatedPosts = (post.relatedPosts ?? []).filter(
     (p): p is Exclude<typeof p, number> => typeof p === 'object',
   )
+  const authorDoc = typeof post.author === 'object' ? post.author : null
+  const authorName = articleAuthorForDisplay(authorDoc)
+  const socialLinks = await getFooterSocialLinks()
 
   // Article schema for search engines; citation feeds the References list
   // below into AI answer engines' source-attribution. Breadcrumb schema
@@ -107,7 +121,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
     image: image?.url ?? undefined,
     datePublished: post.publishedAt ?? post.updatedAt,
     dateModified: post.updatedAt,
-    author: { '@type': 'Organization', name: 'BeDee' },
+    author: articleAuthorJsonLd(authorDoc),
     publisher: { '@type': 'Organization', name: 'BeDee' },
     mainEntityOfPage: { '@type': 'WebPage', '@id': path },
     citation: post.references?.length
@@ -152,12 +166,22 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
           path,
         )}
       />
-      <div className="mx-auto max-w-5xl px-6 py-12">
+      <div className="mx-auto max-w-6xl px-6 py-12">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:items-start">
+          <article>
         <h1 className="text-4xl font-semibold leading-tight text-[#081F7C]">{post.title}</h1>
+        <p className="mt-3 text-sm text-[#666]">
+          โดย <span className="font-medium text-[#081F7C]">{authorName}</span>
+          {post.publishedAt ? (
+            <>
+              {' '}
+              · เผยแพร่ {new Date(post.publishedAt).toLocaleDateString('th-TH')}
+            </>
+          ) : null}
+        </p>
         {post.excerpt ? <p className="mt-4 text-lg text-[#666]">{post.excerpt}</p> : null}
-        {/* AI SEO: recency signal — AI systems weight freshness heavily */}
         <p className="mt-2 text-sm text-[#999]">
-          Last updated: {new Date(post.updatedAt).toLocaleDateString('th-TH')}
+          อัปเดตล่าสุด: {new Date(post.updatedAt).toLocaleDateString('th-TH')}
         </p>
         {image?.url ? (
           // The migrated source image dimensions vary, so preserve their natural
@@ -196,6 +220,14 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
             </ol>
           </section>
         ) : null}
+          </article>
+          <div className="hidden lg:block">
+            <ArticleConversionAside socialLinks={socialLinks} />
+          </div>
+        </div>
+        <div className="mt-8 lg:hidden">
+          <ArticleConversionAside socialLinks={socialLinks} />
+        </div>
       </div>
       <FAQ heading={post.faqs?.length ? 'คำถามที่พบบ่อย' : undefined} items={post.faqs ?? []} />
       {relatedPosts.length ? (
