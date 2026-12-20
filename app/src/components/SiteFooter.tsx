@@ -12,16 +12,11 @@ import {
   COMPANY_PHONE_HREF,
   PLAYSTORE_URL,
 } from '@/lib/companyContact'
+import { FOOTER_SOCIAL_LABELS, FooterSocialIcon } from '@/components/FooterSocialIcon'
 
 type FooterLink = { label?: string | null; url?: string | null }
 type LinkGroup = { heading?: string | null; links?: FooterLink[] | null }
 type SocialLink = { platform?: 'facebook' | 'line' | 'instagram' | null; url?: string | null }
-
-const SOCIAL_LABELS: Record<'facebook' | 'line' | 'instagram', string> = {
-  facebook: 'Facebook',
-  line: 'LINE',
-  instagram: 'Instagram',
-}
 
 export async function SiteFooter() {
   const payload = await getPayload({ config })
@@ -70,7 +65,7 @@ export async function SiteFooter() {
           {socialLinks.length ? (
             <div className="mt-6">
               <p className="text-sm font-semibold text-ink">Our Social Media</p>
-              <ul className="mt-2 flex flex-wrap gap-3">
+              <ul className="mt-2 flex flex-wrap items-center gap-2">
                 {socialLinks.map((link, i) => {
                   const platform = link.platform
                   if (!platform || !link.url) return null
@@ -78,11 +73,12 @@ export async function SiteFooter() {
                     <li key={i}>
                       <a
                         href={link.url}
-                        className="text-sm text-muted hover:text-secondary"
+                        aria-label={FOOTER_SOCIAL_LABELS[platform]}
+                        className="inline-flex rounded-full p-2 text-muted transition-colors hover:bg-white hover:text-secondary focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)]"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {SOCIAL_LABELS[platform]}
+                        <FooterSocialIcon platform={platform} />
                       </a>
                     </li>
                   )
