@@ -6,6 +6,7 @@ import { mergeHeaderNavWithSeoAudit } from '@/lib/mergeHeaderNavWithSeoAudit'
 import { MobileNav } from './MobileNav'
 import { AppStickyBanner } from './AppStickyBanner'
 import { CookieConsentBanner } from './CookieConsentBanner'
+import { FloatingConversionMenu } from './FloatingConversionMenu'
 
 type NavChild = { label?: string | null; url?: string | null }
 type NavItem = { label?: string | null; url?: string | null; children?: NavChild[] | null }
@@ -66,6 +67,7 @@ export async function SiteHeader() {
         </nav>
         <MobileNav navItems={navItems} />
       </header>
+      <FloatingConversionMenu />
     </>
   )
 }

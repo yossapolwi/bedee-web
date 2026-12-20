@@ -3,7 +3,16 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
+import { ConnectWithBeDee } from '@/components/ConnectWithBeDee'
 import { ContactForm } from '@/components/ContactForm'
+import { CONTACT_PAGE_SEO } from '@/lib/pageSeo'
+import {
+  COMPANY_ADDRESS,
+  COMPANY_EMAIL,
+  COMPANY_LEGAL_NAME,
+  COMPANY_PHONE,
+} from '@/lib/companyContact'
+import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
 
@@ -73,22 +82,61 @@ function ClockIcon() {
 }
 
 export const metadata: Metadata = {
-  title: 'ติดต่อเรา - BeDee',
-  description: 'ติดต่อบริษัท เฮลท์ พลาซ่า จำกัด ผู้พัฒนาแอปพลิเคชัน BeDee by BDMS',
+  title: CONTACT_PAGE_SEO.title,
+  description: CONTACT_PAGE_SEO.description,
   alternates: { canonical: '/contact-us' },
+  openGraph: {
+    title: CONTACT_PAGE_SEO.title,
+    description: CONTACT_PAGE_SEO.description,
+    type: 'website',
+    url: '/contact-us',
+  },
+  twitter: {
+    card: 'summary',
+    title: CONTACT_PAGE_SEO.title,
+    description: CONTACT_PAGE_SEO.description,
+  },
 }
 
 export default async function ContactUsPage() {
   const payload = await getPayload({ config })
-  const media = await payload.find({
-    collection: 'media',
-    where: { filename: { equals: 'contact-us-hero.jpg' } },
-    limit: 1,
-  })
+  const [media, footer] = await Promise.all([
+    payload.find({
+      collection: 'media',
+      where: { filename: { equals: 'contact-us-hero.jpg' } },
+      limit: 1,
+    }),
+    payload.findGlobal({ slug: 'footer', depth: 0 }),
+  ])
   const hero = media.docs[0]
+  const socialLinks = footer?.socialLinks ?? []
+
+  const contactJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'ติดต่อเรา — BeDee by BDMS',
+    url: `${SITE_URL}/contact-us`,
+    mainEntity: {
+      '@type': 'Organization',
+      name: COMPANY_LEGAL_NAME,
+      url: SITE_URL,
+      email: COMPANY_EMAIL,
+      telephone: COMPANY_PHONE,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: COMPANY_ADDRESS,
+        addressLocality: 'กรุงเทพมหานคร',
+        addressCountry: 'TH',
+      },
+    },
+  }
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd).replace(/</g, '\\u003c') }}
+      />
       <SiteHeader />
       <section
         className="relative flex h-[220px] items-center overflow-hidden bg-primary"
@@ -144,6 +192,7 @@ export default async function ContactUsPage() {
                 className="h-full w-full border-0"
               />
             </div>
+            <ConnectWithBeDee socialLinks={socialLinks} />
           </div>
         </div>
       </div>
