@@ -6,6 +6,9 @@ import config from '@payload-config'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ArticleImage } from '@/blocks/components/ArticleImage'
+import { BreadcrumbNav } from '@/components/BreadcrumbNav'
+import { homeCrumb } from '@/lib/breadcrumbItems'
+import { buildListPageCanonicalPath, buildListPagePath, listPageRobots } from '@/lib/listPageMetadata'
 import { parseListPageParam } from '@/lib/queryInput'
 import { SITE_URL } from '@/lib/siteUrl'
 
@@ -36,12 +39,14 @@ export async function generateMetadata({
   const title =
     page > 1 ? `ข่าวสารและกิจกรรม (หน้า ${page}/${result.totalPages}) - BeDee` : 'ข่าวสารและกิจกรรม - BeDee'
   const description = 'ข่าวประชาสัมพันธ์และกิจกรรมล่าสุดจาก BeDee by BDMS'
-  const path = page > 1 ? `/news-activities?page=${page}` : '/news-activities'
+  const path = buildListPagePath('/news-activities', { page })
+  const canonical = buildListPageCanonicalPath('/news-activities', {})
 
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical },
+    robots: listPageRobots(page),
     openGraph: { title, description, type: 'website', url: path },
     twitter: { card: 'summary', title, description },
   }
@@ -60,7 +65,7 @@ export default async function NewsActivitiesListPage({
   const page = parseListPageParam(pageParam)
   const result = await getPageResult(page)
 
-  const pageHref = (targetPage: number) => (targetPage > 1 ? `/news-activities?page=${targetPage}` : '/news-activities')
+  const pageHref = (targetPage: number) => buildListPagePath('/news-activities', { page: targetPage })
 
   const itemListJsonLd = {
     '@context': 'https://schema.org',
@@ -81,6 +86,7 @@ export default async function NewsActivitiesListPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
+      <BreadcrumbNav items={[homeCrumb(), { label: 'ข่าวสารและกิจกรรม', href: '/news-activities' }]} />
       <div className="mx-auto max-w-6xl px-6 py-16">
         <h1 className="text-[28px] font-semibold text-primary">ข่าวสารและกิจกรรม</h1>
 

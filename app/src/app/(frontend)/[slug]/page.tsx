@@ -7,8 +7,10 @@ import config from '@payload-config'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { ServiceDetail } from '@/components/ServiceDetail'
+import { BreadcrumbNav } from '@/components/BreadcrumbNav'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
+import { homeCrumb, servicePageBreadcrumbs } from '@/lib/breadcrumbItems'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { extractHowToSchemas } from '@/lib/howToSchema'
 import { extractProductListSchemas } from '@/lib/productSchema'
@@ -180,6 +182,11 @@ export default async function ContentPage({ params }: { params: Promise<Params> 
         />
       ))}
       <SiteHeader />
+      {content.type === 'page' && isServiceLandingSlug(slug) ? (
+        <BreadcrumbNav items={servicePageBreadcrumbs(content.doc.title, slug)} />
+      ) : content.type === 'page' && slug === 'faqs' ? (
+        <BreadcrumbNav items={[homeCrumb(), { label: content.doc.title, href: '/faqs' }]} />
+      ) : null}
       {content.type === 'page' ? (
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         <RenderBlocks blocks={(content.doc.layout ?? []) as any[]} />

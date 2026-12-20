@@ -3,10 +3,7 @@
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 
-const APPSTORE_URL =
-  'https://bedee.onelink.me/iQMa/?pid=bedeewebsite&c=organicimageinstall_new_appstickybanner_221123&appstore'
-const PLAYSTORE_URL =
-  'https://bedee.onelink.me/iQMa/?pid=bedeewebsite&c=organicimageinstall_new_appstickybanner_221123&playstore'
+import { APPSTORE_URL, PLAYSTORE_URL } from '@/lib/companyContact'
 const DISMISS_KEY = 'app-sticky-banner-dismissed'
 const SCROLL_THRESHOLD = 400
 

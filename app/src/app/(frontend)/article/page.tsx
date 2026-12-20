@@ -7,6 +7,13 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ArticleImage } from '@/blocks/components/ArticleImage'
 import { ArticleBanner } from '@/blocks/components/ArticleBanner'
+import { BreadcrumbNav } from '@/components/BreadcrumbNav'
+import { articleListBreadcrumbs } from '@/lib/breadcrumbItems'
+import {
+  buildListPageCanonicalPath,
+  buildListPagePath,
+  listPageRobots,
+} from '@/lib/listPageMetadata'
 import { parseListPageParam, sanitizeSlugQueryValue } from '@/lib/queryInput'
 import { SITE_URL } from '@/lib/siteUrl'
 
@@ -20,14 +27,6 @@ const getCategories = cache(async () => {
   const payload = await getPayload({ config })
   return payload.find({ collection: 'categories', sort: 'name', limit: 100 })
 })
-
-function buildPath(activeSlug: string | undefined, page: number) {
-  const params = new URLSearchParams()
-  if (activeSlug) params.set('category', activeSlug)
-  if (page > 1) params.set('page', String(page))
-  const query = params.toString()
-  return query ? `/article?${query}` : '/article'
-}
 
 export async function generateMetadata({
   searchParams,
@@ -43,16 +42,14 @@ export async function generateMetadata({
   const description = activeCategory
     ? `บทความสุขภาพหมวด ${activeCategory.name} จาก BeDee by BDMS`
     : 'บทความสุขภาพจาก BeDee by BDMS ครอบคลุมทุกหมวดหมู่สุขภาพ'
-  const path = buildPath(activeSlug, page)
+  const path = buildListPagePath('/article', { category: activeSlug, page })
+  const canonical = buildListPageCanonicalPath('/article', { category: activeSlug })
 
   return {
     title,
     description,
-    alternates: { canonical: path },
-    // Page 1 of every category has unique, worth-indexing content (own
-    // title/description above); page 2+ is thin — mostly the same layout
-    // with fewer posts left over — so keep it crawlable but out of the index.
-    robots: { index: page === 1, follow: true },
+    alternates: { canonical },
+    robots: listPageRobots(page),
     openGraph: { title, description, type: 'website', url: path },
     twitter: { card: 'summary', title, description },
   }
@@ -89,7 +86,8 @@ export default async function ArticleListPage({
     }),
   ])
   const activeCategory = activeSlug ? categories.docs.find((c: any) => c.slug === activeSlug) : undefined
-  const pageHref = (targetPage: number) => buildPath(activeSlug, targetPage)
+  const pageHref = (targetPage: number) =>
+    buildListPagePath('/article', { category: activeSlug, page: targetPage })
 
   const itemListJsonLd = {
     '@context': 'https://schema.org',
@@ -109,6 +107,11 @@ export default async function ArticleListPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
+      <BreadcrumbNav
+        items={articleListBreadcrumbs(
+          activeCategory ? { name: activeCategory.name, slug: activeCategory.slug! } : null,
+        )}
+      />
       <div className="mx-auto max-w-6xl px-6 py-16">
         <h1 className="text-[28px] font-semibold text-primary">บทความสุขภาพ</h1>
 

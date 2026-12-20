@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { BreadcrumbNav } from '@/components/BreadcrumbNav'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
+import { contactPageBreadcrumbs } from '@/lib/breadcrumbItems'
 import { ContactForm } from '@/components/ContactForm'
 
 export const dynamic = 'force-dynamic'
@@ -90,6 +92,7 @@ export default async function ContactUsPage() {
   return (
     <>
       <SiteHeader />
+      <BreadcrumbNav items={contactPageBreadcrumbs()} />
       <section
         className="relative flex h-[220px] items-center overflow-hidden bg-primary"
         style={

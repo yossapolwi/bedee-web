@@ -32,6 +32,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/articles/:category/:slug/',
+        destination: '/article/:category/:slug',
+        permanent: true,
+      },
+      {
+        source: '/article/:category/:slug/',
+        destination: '/article/:category/:slug',
+        permanent: true,
+      },
+      {
         source: '/news-and-activities/page/:page',
         destination: '/news-activities?page=:page',
         permanent: true,
