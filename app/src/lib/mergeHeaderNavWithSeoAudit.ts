@@ -50,7 +50,7 @@ export function mergeHeaderNavWithSeoAudit(cmsNav: NavItemLike[]): NavItemLike[]
     return SEO_AUDIT_HEADER_NAV.map(auditItemToNav)
   }
 
-  const nav = cmsNav.map((item) => ({
+  const nav: NavItemLike[] = cmsNav.map((item) => ({
     ...item,
     children: item.children ? [...item.children] : item.children,
   }))
