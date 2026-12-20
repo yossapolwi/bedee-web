@@ -4,47 +4,16 @@ import path from 'node:path'
 import { getPayload, type Payload } from 'payload'
 
 import config from '../src/payload.config'
+import { SEO_AUDIT_FOOTER_SERVICE_LINKS, SEO_AUDIT_HEADER_NAV } from '../src/lib/seoAuditNav'
 
 const dryRun = process.argv.includes('--dry-run')
 
-// Sourced verbatim from the live bedee.com header/footer (fetched 2026-08-06) —
-// see /impeccable critique findings: header.navItems and footer.linkGroups were
-// both empty on the deployed site. Internal paths point at this app's own
-// routes per PRODUCT.md's "independence from the original site" principle;
-// /faqs is still external until migrated; privacy uses /privacy-policy-th.
-const NAV_ITEMS = [
-  {
-    label: 'บริการของเรา',
-    url: '#',
-    children: [
-      { label: 'ปรึกษาหมอ', url: '/teleconsultation' },
-      { label: 'ปรึกษาเภสัชกร', url: '/telepharmacy' },
-      { label: 'ช้อปสินค้าสุขภาพ', url: '/health-mall' },
-      { label: 'ช้อปแพ็กสุขภาพ', url: 'https://shop.bedee.com/th/package' },
-    ],
-  },
-  { label: 'โปรโมชันล่าสุด', url: '/promotions' },
-  {
-    label: 'บทความ',
-    url: '#',
-    children: [
-      { label: 'บทความสุขภาพ', url: '/article' },
-      { label: 'ข่าวสารและกิจกรรม', url: '/news-activities' },
-    ],
-  },
-  { label: 'สำหรับองค์กร', url: '/corporate' },
-  { label: 'ติดต่อเรา', url: '/contact-us' },
-]
+const NAV_ITEMS = SEO_AUDIT_HEADER_NAV
 
 const FOOTER_LINK_GROUPS = [
   {
     heading: 'บริการของเรา',
-    links: [
-      { label: 'ปรึกษาหมอ', url: '/teleconsultation' },
-      { label: 'ปรึกษาเภสัชกร', url: '/telepharmacy' },
-      { label: 'ช้อปสินค้าสุขภาพ', url: '/health-mall' },
-      { label: 'ช้อปแพ็กสุขภาพ', url: '/health-plaza' },
-    ],
+    links: SEO_AUDIT_FOOTER_SERVICE_LINKS,
   },
   {
     heading: 'บทความ',
@@ -57,7 +26,7 @@ const FOOTER_LINK_GROUPS = [
   {
     heading: 'เกี่ยวกับเรา',
     links: [
-      { label: 'คำถามที่พบบ่อย', url: 'https://www.bedee.com/faqs' }, // TODO: no /faqs page migrated yet
+      { label: 'คำถามที่พบบ่อย', url: '/faqs' },
       { label: 'ติดต่อเรา', url: '/contact-us' },
     ],
   },

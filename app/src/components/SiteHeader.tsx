@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { mergeHeaderNavWithSeoAudit } from '@/lib/mergeHeaderNavWithSeoAudit'
 import { MobileNav } from './MobileNav'
 import { AppStickyBanner } from './AppStickyBanner'
 import { CookieConsentBanner } from './CookieConsentBanner'
@@ -14,7 +15,7 @@ type NavItem = { label?: string | null; url?: string | null; children?: NavChild
 export async function SiteHeader() {
   const payload = await getPayload({ config })
   const header = await payload.findGlobal({ slug: 'header', depth: 1 })
-  const navItems = (header?.navItems ?? []) as NavItem[]
+  const navItems = mergeHeaderNavWithSeoAudit((header?.navItems ?? []) as NavItem[])
 
   return (
     <>

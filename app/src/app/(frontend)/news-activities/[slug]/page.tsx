@@ -6,8 +6,10 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
+import { BreadcrumbNav } from '@/components/BreadcrumbNav'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
+import { newsPostBreadcrumbs } from '@/lib/breadcrumbItems'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { sanitizeSlugQueryValue } from '@/lib/queryInput'
 
@@ -109,6 +111,7 @@ export default async function NewsActivityPage({ params }: { params: Promise<Par
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
+      <BreadcrumbNav items={newsPostBreadcrumbs(item.title, path)} />
       <div className="mx-auto max-w-5xl px-6 py-12">
         <h1 className="text-4xl font-semibold leading-tight text-primary">{item.title}</h1>
         {item.excerpt ? <p className="mt-4 text-lg text-muted">{item.excerpt}</p> : null}

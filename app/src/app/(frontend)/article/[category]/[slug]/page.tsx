@@ -6,8 +6,10 @@ import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
+import { BreadcrumbNav } from '@/components/BreadcrumbNav'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
+import { articlePostBreadcrumbs } from '@/lib/breadcrumbItems'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { FAQ } from '@/blocks/components/FAQ'
 import { ArticleGrid } from '@/blocks/components/ArticleGrid'
@@ -143,6 +145,13 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
+      <BreadcrumbNav
+        items={articlePostBreadcrumbs(
+          post.title,
+          categoryDoc ? { name: categoryDoc.name, slug: categoryDoc.slug! } : null,
+          path,
+        )}
+      />
       <div className="mx-auto max-w-5xl px-6 py-12">
         <h1 className="text-4xl font-semibold leading-tight text-[#081F7C]">{post.title}</h1>
         {post.excerpt ? <p className="mt-4 text-lg text-[#666]">{post.excerpt}</p> : null}
