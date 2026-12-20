@@ -15,6 +15,13 @@ import {
   listPageRobots,
 } from '@/lib/listPageMetadata'
 import { parseListPageParam, sanitizeSlugQueryValue } from '@/lib/queryInput'
+import {
+  bedeeOrganizationId,
+  buildBedeeGraph,
+  buildBedeeOrganization,
+  buildBedeeWebSite,
+  buildBedeeWebPage,
+} from '@/lib/bedeeOrganizationSchema'
 import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
@@ -100,11 +107,31 @@ export default async function ArticleListPage({
     })),
   }
 
+  const blogGraphJsonLd = buildBedeeGraph([
+    buildBedeeOrganization(),
+    buildBedeeWebSite(),
+    {
+      '@type': 'Blog',
+      '@id': `${SITE_URL}/article#blog`,
+      name: 'บทความสุขภาพ BeDee',
+      url: `${SITE_URL}/article`,
+      publisher: { '@id': bedeeOrganizationId() },
+    },
+    buildBedeeWebPage({
+      path: '/article',
+      name: activeCategory ? `บทความสุขภาพ: ${activeCategory.name}` : 'บทความสุขภาพ',
+    }),
+  ])
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, '\\u003c') }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogGraphJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
       <BreadcrumbNav

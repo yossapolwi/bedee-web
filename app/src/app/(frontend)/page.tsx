@@ -7,6 +7,12 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { extractHowToSchemas } from '@/lib/howToSchema'
 import { firstHeroSlideImageUrl } from '@/lib/heroCarousel'
+import {
+  buildBedeeGraph,
+  buildBedeeOrganization,
+  buildBedeeWebPage,
+  buildBedeeWebSite,
+} from '@/lib/bedeeOrganizationSchema'
 import { SITE_URL } from '@/lib/siteUrl'
 import { getImageProps } from 'next/image'
 
@@ -60,22 +66,22 @@ export default async function HomePage() {
   const logoUrl = header?.logo && typeof header.logo === 'object' ? header.logo.url : undefined
   const sameAs = (footer?.socialLinks ?? []).map((s) => s.url).filter((url): url is string => Boolean(url))
 
-  const organizationJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'BeDee',
-    url: SITE_URL,
-    description: DESCRIPTION,
-    logo: logoUrl ? `${SITE_URL}${logoUrl}` : undefined,
+  const organizationNode = buildBedeeOrganization({
+    logoUrl: logoUrl ?? undefined,
     sameAs: sameAs.length ? sameAs : undefined,
-  }
+  })
+  organizationNode.description = DESCRIPTION
 
-  const websiteJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'BeDee',
-    url: SITE_URL,
-  }
+  const homeGraphJsonLd = buildBedeeGraph([
+    organizationNode,
+    buildBedeeWebSite(),
+    buildBedeeWebPage({
+      path: '/',
+      name: TITLE,
+      description: DESCRIPTION,
+      dateModified: home?.updatedAt,
+    }),
+  ])
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const howToSchemas = extractHowToSchemas((home?.layout ?? []) as any[])
@@ -106,11 +112,7 @@ export default async function HomePage() {
       ) : null}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c') }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeGraphJsonLd).replace(/</g, '\\u003c') }}
       />
       {howToSchemas.map((schema, i) => (
         <script

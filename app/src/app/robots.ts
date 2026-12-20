@@ -18,6 +18,8 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: 'ClaudeBot', allow: '/' },
       { userAgent: 'anthropic-ai', allow: '/' },
       { userAgent: 'Google-Extended', allow: '/' },
+      { userAgent: 'OAI-SearchBot', allow: '/' },
+      { userAgent: 'CCBot', allow: '/' },
       { userAgent: 'Bingbot', allow: '/' },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

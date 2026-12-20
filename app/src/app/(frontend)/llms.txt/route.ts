@@ -17,7 +17,7 @@ export async function GET() {
   // health-mall, health-plaza) live in `pages`, not a separate `services`
   // collection (that one's unused/empty) — query by their known slugs so
   // this section reflects the actual live routes, titles pulled from the CMS.
-  const [settings, servicePages, posts, news] = await Promise.all([
+  const [settings, servicePages, posts, news, categories, products, promotions] = await Promise.all([
     payload.findGlobal({ slug: 'site-settings', ...publicRead }),
     payload.find({
       collection: 'pages',
@@ -32,6 +32,9 @@ export async function GET() {
       sort: '-publishedAt',
       ...publicRead,
     }),
+    payload.find({ collection: 'categories', sort: 'name', limit: 50, ...publicRead }),
+    payload.find({ collection: 'products', sort: 'title', limit: 16, depth: 0, ...publicRead }),
+    payload.find({ collection: 'promotions', sort: '-validFrom', limit: 8, depth: 0, ...publicRead }),
   ])
 
   const lines: string[] = []
@@ -75,6 +78,31 @@ export async function GET() {
   lines.push('\n## FAQ')
   lines.push('- [คำถามที่พบบ่อย (45 Q&A: teleconsultation, telepharmacy, delivery, insurance, account & security)](/faqs)')
 
+  if (categories.docs.length) {
+    lines.push('\n## Article categories (health topics)')
+    for (const cat of categories.docs) {
+      if (!cat.slug) continue
+      lines.push(`- [${cat.name}](/article?category=${cat.slug})`)
+    }
+  }
+
+  lines.push('\n## Health Mall (product category)')
+  lines.push('- [Health Mall landing](/health-mall) — curated OTC, vitamins, and wellness products')
+  for (const product of products.docs) {
+    if (!product.slug) continue
+    const desc = product.shortDescription ? ` — ${product.shortDescription}` : ''
+    lines.push(`- [${product.title}](/health-mall/${product.slug})${desc}`)
+  }
+
+  if (promotions.docs.length) {
+    lines.push('\n## Promotions')
+    lines.push('- [โปรโมชันล่าสุด](/promotions)')
+    for (const promo of promotions.docs) {
+      if (!promo.slug) continue
+      lines.push(`- [${promo.title}](/promotion/${promo.slug})`)
+    }
+  }
+
   if (posts.docs.length) {
     lines.push('\n## Recent articles')
     for (const post of posts.docs) {
@@ -97,6 +125,12 @@ export async function GET() {
 
   lines.push('\n## Sitemap')
   lines.push('- [/sitemap.xml](/sitemap.xml)')
+
+  lines.push('\n## AI integrations')
+  lines.push('- [llms.txt policy file](/llms.txt) (this file)')
+  lines.push('- [ChatGPT ai-plugin manifest](/.well-known/ai-plugin.json)')
+  lines.push('- [OpenAPI spec for public content](/openapi.yaml)')
+  lines.push('- [Public articles API](/api/ai/articles)')
 
   return new Response(lines.join('\n') + '\n', {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
