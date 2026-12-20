@@ -1,5 +1,6 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 
+import { legacySeoRedirects } from './legacySeoRedirects.mjs'
 import { legalPageRedirects } from './legalPageRedirects.mjs'
 import { baselineSecurityHeaders, frontendSecurityHeaders } from './securityHeaders.mjs'
 
@@ -56,6 +57,7 @@ const nextConfig = {
         destination: '/news-activities/:slug',
         permanent: true,
       },
+      ...legacySeoRedirects,
       ...legalPageRedirects,
     ]
   },

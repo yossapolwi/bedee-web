@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { dedupeSitemapEntries } from '@/lib/sitemapEntries'
 import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
@@ -69,12 +70,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // flat richTextContent dump to a real bespoke route — see contact-us,
   // corporate, and news-activities' git history) — list them by hand so
   // dropping the pages doc doesn't silently drop them from the sitemap too.
-  const staticEntries = ['/contact-us', '/corporate', '/news-activities', '/article'].map((path) => ({
+  const staticEntries = [
+    '/contact-us',
+    '/corporate',
+    '/news-activities',
+    '/article',
+    '/promotions',
+    '/faqs',
+  ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date().toISOString(),
   }))
 
-  return [
+  return dedupeSitemapEntries([
     { url: SITE_URL, lastModified: new Date().toISOString() },
     ...staticEntries,
     ...pageEntries,
@@ -83,5 +91,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...productEntries,
     ...newsEntries,
     ...promotionEntries,
-  ]
+  ])
 }
