@@ -1,17 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { articlePostBreadcrumbs, servicePageBreadcrumbs } from './breadcrumbItems'
-
-describe('servicePageBreadcrumbs', () => {
-  it('builds home > service trail', () => {
-    const items = servicePageBreadcrumbs('ปรึกษาเภสัชกร', 'telepharmacy')
-    assert.equal(items.length, 2)
-    assert.equal(items[0].href, '/')
-    assert.equal(items[1].label, 'ปรึกษาเภสัชกร')
-    assert.equal(items[1].href, '/telepharmacy')
-  })
-})
+import { articlePostBreadcrumbs, newsPostBreadcrumbs } from './breadcrumbItems'
 
 describe('articlePostBreadcrumbs', () => {
   it('includes category when present', () => {
@@ -19,5 +9,14 @@ describe('articlePostBreadcrumbs', () => {
     assert.equal(items.length, 4)
     assert.equal(items[2].href, '/article?category=gen-med')
     assert.equal(items[3].label, 'Post title')
+  })
+})
+
+describe('newsPostBreadcrumbs', () => {
+  it('builds home > news list > post trail', () => {
+    const items = newsPostBreadcrumbs('ข่าวตัวอย่าง', '/news-activities/sample')
+    assert.equal(items.length, 3)
+    assert.equal(items[1].href, '/news-activities')
+    assert.equal(items[2].label, 'ข่าวตัวอย่าง')
   })
 })

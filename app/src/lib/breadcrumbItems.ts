@@ -29,6 +29,10 @@ export function articlePostBreadcrumbs(
   return items
 }
 
-export function contactPageBreadcrumbs(): BreadcrumbItem[] {
-  return [homeCrumb(), { label: 'ติดต่อเรา', href: '/contact-us' }]
+export function newsListBreadcrumbs(): BreadcrumbItem[] {
+  return [homeCrumb(), { label: 'ข่าวสารและกิจกรรม', href: '/news-activities' }]
+}
+
+export function newsPostBreadcrumbs(postTitle: string, path: string): BreadcrumbItem[] {
+  return [...newsListBreadcrumbs(), { label: postTitle, href: path }]
 }

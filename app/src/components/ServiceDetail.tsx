@@ -1,7 +1,5 @@
 import Image from 'next/image'
 import { RichText } from '@payloadcms/richtext-lexical/react'
-import { BreadcrumbNav } from '@/components/BreadcrumbNav'
-import { servicePageBreadcrumbs } from '@/lib/breadcrumbItems'
 import { ExpertTabs } from '@/blocks/components/ExpertTabs'
 import { FAQ } from '@/blocks/components/FAQ'
 import type { Service } from '@/payload-types'
@@ -28,7 +26,6 @@ export function ServiceDetail({ service }: { service: Service }) {
 
   return (
     <div>
-      <BreadcrumbNav items={servicePageBreadcrumbs(service.title, service.slug!)} />
       <section className="bg-panel-2 py-16">
         <div className="mx-auto max-w-5xl px-6">
           <h1 className="text-4xl font-semibold text-primary">{service.title}</h1>

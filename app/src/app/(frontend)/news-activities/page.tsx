@@ -7,7 +7,7 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ArticleImage } from '@/blocks/components/ArticleImage'
 import { BreadcrumbNav } from '@/components/BreadcrumbNav'
-import { homeCrumb } from '@/lib/breadcrumbItems'
+import { newsListBreadcrumbs } from '@/lib/breadcrumbItems'
 import { buildListPageCanonicalPath, buildListPagePath, listPageRobots } from '@/lib/listPageMetadata'
 import { parseListPageParam } from '@/lib/queryInput'
 import { SITE_URL } from '@/lib/siteUrl'
@@ -86,7 +86,7 @@ export default async function NewsActivitiesListPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, '\\u003c') }}
       />
       <SiteHeader />
-      <BreadcrumbNav items={[homeCrumb(), { label: 'ข่าวสารและกิจกรรม', href: '/news-activities' }]} />
+      <BreadcrumbNav items={newsListBreadcrumbs()} />
       <div className="mx-auto max-w-6xl px-6 py-16">
         <h1 className="text-[28px] font-semibold text-primary">ข่าวสารและกิจกรรม</h1>
 
