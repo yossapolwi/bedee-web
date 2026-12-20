@@ -65,7 +65,7 @@ export async function SiteFooter() {
           {socialLinks.length ? (
             <div className="mt-6">
               <p className="text-sm font-semibold text-ink">Our Social Media</p>
-              <ul className="mt-2 flex flex-wrap items-center gap-2">
+              <ul className="mt-2 flex flex-wrap items-center gap-1">
                 {socialLinks.map((link, i) => {
                   const platform = link.platform
                   if (!platform || !link.url) return null
@@ -74,7 +74,7 @@ export async function SiteFooter() {
                       <a
                         href={link.url}
                         aria-label={FOOTER_SOCIAL_LABELS[platform]}
-                        className="inline-flex rounded-full p-2 text-muted transition-colors hover:bg-white hover:text-secondary focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)]"
+                        className="inline-flex rounded-full p-1 text-muted transition-colors hover:bg-white hover:text-secondary focus-visible:outline-none focus-visible:[box-shadow:0_0_0_3px_rgba(49,125,245,0.4)]"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
