@@ -4,6 +4,20 @@ import config from '@payload-config'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ContactForm } from '@/components/ContactForm'
+import {
+  bedeeOrganizationId,
+  bedeeWebsiteId,
+  buildBedeeGraph,
+  buildBedeeOrganization,
+  buildBedeeWebSite,
+} from '@/lib/bedeeOrganizationSchema'
+import {
+  COMPANY_ADDRESS,
+  COMPANY_EMAIL,
+  COMPANY_LEGAL_NAME,
+  COMPANY_PHONE,
+} from '@/lib/companyContact'
+import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
 
@@ -87,8 +101,33 @@ export default async function ContactUsPage() {
   })
   const hero = media.docs[0]
 
+  const contactGraphJsonLd = buildBedeeGraph([
+    buildBedeeOrganization(),
+    buildBedeeWebSite(),
+    {
+      '@type': 'ContactPage',
+      '@id': `${SITE_URL}/contact-us#webpage`,
+      url: `${SITE_URL}/contact-us`,
+      name: 'ติดต่อเรา — BeDee by BDMS',
+      isPartOf: { '@id': bedeeWebsiteId() },
+      about: { '@id': bedeeOrganizationId() },
+      mainEntity: {
+        '@type': 'Organization',
+        '@id': bedeeOrganizationId(),
+        name: COMPANY_LEGAL_NAME,
+        email: COMPANY_EMAIL,
+        telephone: COMPANY_PHONE,
+        address: COMPANY_ADDRESS,
+      },
+    },
+  ])
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactGraphJsonLd).replace(/</g, '\\u003c') }}
+      />
       <SiteHeader />
       <section
         className="relative flex h-[220px] items-center overflow-hidden bg-primary"

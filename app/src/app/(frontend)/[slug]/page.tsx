@@ -19,6 +19,7 @@ import {
   isServiceLandingSlug,
 } from '@/lib/serviceLandingSchema'
 import { sanitizeSlugQueryValue } from '@/lib/queryInput'
+import { bedeeOrganizationId, bedeeWebsiteId } from '@/lib/bedeeOrganizationSchema'
 import { SITE_URL } from '@/lib/siteUrl'
 
 export const dynamic = 'force-dynamic'
@@ -124,7 +125,9 @@ export default async function ContentPage({ params }: { params: Promise<Params> 
     // AI SEO: freshness signal — AI search weights recency, and undated
     // content loses to dated content in citation ranking (ai-seo skill).
     dateModified: content.doc.updatedAt,
-    publisher: { '@type': 'Organization', name: 'BeDee' },
+    isPartOf: { '@id': bedeeWebsiteId() },
+    about: { '@id': bedeeOrganizationId() },
+    publisher: { '@id': bedeeOrganizationId() },
   }
   const serviceLandingSchema =
     content.type === 'page' && isServiceLandingSlug(slug)

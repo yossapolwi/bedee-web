@@ -1,3 +1,4 @@
+import { bedeeOrganizationId, bedeeWebsiteId } from '@/lib/bedeeOrganizationSchema'
 import { SITE_URL } from '@/lib/siteUrl'
 
 /** Top-level marketing routes backed by `pages`, not the empty `services` collection. */
@@ -58,12 +59,7 @@ export function buildServiceLandingJsonLd(slug: ServiceLandingSlug, page: PageDo
     serviceType: meta.serviceType,
     description,
     url,
-    provider: {
-      '@type': 'Organization',
-      name: 'BeDee',
-      url: SITE_URL,
-      parentOrganization: { '@type': 'Organization', name: 'BDMS' },
-    },
+    provider: { '@id': bedeeOrganizationId() },
     areaServed: { '@type': 'Country', name: 'Thailand' },
     availableChannel: {
       '@type': 'ServiceChannel',
@@ -109,7 +105,7 @@ export function enrichWebPageForServiceLanding(
   return {
     ...webPage,
     '@id': `${url}#webpage`,
-    isPartOf: { '@type': 'WebSite', name: 'BeDee', url: SITE_URL },
+    isPartOf: { '@id': bedeeWebsiteId() },
     about: { '@id': `${url}#service` },
     mainEntity: { '@id': `${url}#service` },
   }
